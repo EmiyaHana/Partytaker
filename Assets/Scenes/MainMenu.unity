@@ -302,7 +302,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6adde3fa4ccecff44be7b8aeb9235ccd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  firstLevelSceneName: SampleScene
+  firstLevelSceneName: Map1
 --- !u!4 &345161635
 Transform:
   m_ObjectHideFlags: 0

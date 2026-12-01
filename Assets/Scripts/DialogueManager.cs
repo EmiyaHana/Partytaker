@@ -15,7 +15,6 @@ public class DialogueManager : MonoBehaviour
 
     [Header("UI References")]
     public GameObject dialoguePanel;
-    public Image characterPortraitImage;
     public TextMeshProUGUI npcNameText;
     public TextMeshProUGUI dialogueBodyText;
     public GameObject pressEnterHintText;
@@ -39,6 +38,18 @@ public class DialogueManager : MonoBehaviour
     private void Update()
     {
         if (!isDialogueActive || currentNode == null) return;
+
+        if (currentNode.endingType == EndingType.BadEnding)
+        {
+            if (Input.GetKeyDown(KeyCode.Return) || Input.GetKeyDown(KeyCode.KeypadEnter) || Input.GetKeyDown(KeyCode.Space))
+            {
+                dialoguePanel.SetActive(false);
+                isDialogueActive = false;
+                if (UIManager.Instance != null) UIManager.Instance.ShowGameOverPanel();
+                else GameManager.Instance.RestartLevel();
+            }
+            return;
+        }
 
         if (!currentNode.HasChoices && !currentNode.IsEndingNode)
         {
@@ -106,12 +117,6 @@ public class DialogueManager : MonoBehaviour
                : currentNode.overrideSpeakerName;
        }
 
-       if (characterPortraitImage != null && currentNode.characterPortrait != null)
-       {
-           characterPortraitImage.sprite = currentNode.characterPortrait;
-           characterPortraitImage.gameObject.SetActive(true);
-       }
-
        if (dialogueBodyText != null)
            dialogueBodyText.text = currentNode.dialogueText;
 
@@ -149,6 +154,14 @@ public class DialogueManager : MonoBehaviour
 
     private void TriggerEnding(EndingType ending)
     {
+        if (ending == EndingType.BadEnding)
+        {
+            if (pressEnterHintText != null) pressEnterHintText.SetActive(true);
+            return;
+        }
+
+        if (pressEnterHintText != null) pressEnterHintText.SetActive(false);
+
         if (ending == EndingType.FinalVictory)
         {
             if (optionButtons.Count > 0 && optionButtonTexts.Count > 0)
@@ -159,7 +172,7 @@ public class DialogueManager : MonoBehaviour
                 optionButtons[0].onClick.AddListener(() => {
                     dialoguePanel.SetActive(false);
                     isDialogueActive = false;
-                    if (UIManager.Instance != null) UIManager.Instance.ShowVictoryPanel();
+                    if (UIManager.Instance != null) UIManager.Instance.StartFinalVictorySequence();
                 });
             }
             return;
@@ -169,25 +182,8 @@ public class DialogueManager : MonoBehaviour
         {
             optionButtons[0].gameObject.SetActive(true);
             optionButtons[0].onClick.RemoveAllListeners();
-
-            switch (ending)
-            {
-                case EndingType.GoodEnding:
-                case EndingType.NeutralEnding:
-                    optionButtonTexts[0].text = "Recruited!";
-                    optionButtons[0].onClick.AddListener(LoadNextLevel);
-                    break;
-
-                case EndingType.BadEnding:
-                    optionButtonTexts[0].text = "Retry.";
-                    optionButtons[0].onClick.AddListener(() => {
-                        dialoguePanel.SetActive(false);
-                        isDialogueActive = false;
-                        if (UIManager.Instance != null) UIManager.Instance.ShowGameOverPanel();
-                        else GameManager.Instance.RestartLevel();
-                    });
-                    break;
-            }
+            optionButtonTexts[0].text = "Recruited!";
+            optionButtons[0].onClick.AddListener(LoadNextLevel);
         }
     }
 
@@ -196,7 +192,10 @@ public class DialogueManager : MonoBehaviour
         isDialogueActive = false;
         if (!string.IsNullOrEmpty(nextSceneToLoad))
         {
-            SceneManager.LoadScene(nextSceneToLoad);
+            if (SceneTransitionManager.Instance != null)
+                SceneTransitionManager.Instance.LoadSceneWithCurtain(nextSceneToLoad);
+            else
+                SceneManager.LoadScene(nextSceneToLoad);
         }
         else
         {

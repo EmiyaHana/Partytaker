@@ -1,3 +1,4 @@
+using System.Collections;
 using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.SceneManagement;
@@ -22,6 +23,12 @@ public class UIManager : MonoBehaviour
 
     [Header("Victory UI (Final Level)")]
     public GameObject victoryPanel;
+    public CanvasGroup blackFadeCanvasGroup;
+    public float fadeDuration = 5f;
+    public float victoryDisplayTime = 15f;
+
+    private bool isFinalSequenceRunning = false;
+    private int gameOverOpenFrame = -1;
 
     private void Awake()
     {
@@ -35,6 +42,12 @@ public class UIManager : MonoBehaviour
         if (optionPanel != null) optionPanel.SetActive(false);
         if (gameOverPanel != null) gameOverPanel.SetActive(false);
         if (victoryPanel != null) victoryPanel.SetActive(false);
+
+        if (blackFadeCanvasGroup != null)
+        {
+            blackFadeCanvasGroup.alpha = 0f;
+            blackFadeCanvasGroup.gameObject.SetActive(false);
+        }
 
         if (volumeSlider != null)
         {
@@ -57,6 +70,14 @@ public class UIManager : MonoBehaviour
         {
             ShowGameOverPanel();
         }
+
+        if (gameOverPanel != null && gameOverPanel.activeSelf && Time.frameCount > gameOverOpenFrame)
+        {
+            if (Input.GetKeyDown(KeyCode.Return) || Input.GetKeyDown(KeyCode.KeypadEnter) || Input.GetKeyDown(KeyCode.Space))
+            {
+                OnRetryButtonClicked();
+            }
+        }
     }
 
     public void ToggleOptionPanel()
@@ -76,22 +97,78 @@ public class UIManager : MonoBehaviour
     public void ShowGameOverPanel()
     {
         GameManager.Instance.TriggerGameOver();
-        if (gameOverPanel != null) gameOverPanel.SetActive(true);
+        if (gameOverPanel != null)
+        {
+            gameOverPanel.SetActive(true);
+            gameOverOpenFrame = Time.frameCount;
+        }
     }
 
     public void OnRetryButtonClicked()
     {
-        GameManager.Instance.RestartLevel();
+        /*string currentScene = SceneManager.GetActiveScene().name;
+        if (SceneTransitionManager.Instance != null)
+            SceneTransitionManager.Instance.LoadSceneWithCurtain(currentScene);
+        else
+            GameManager.Instance.RestartLevel();*/
+
+        if (GameManager.Instance != null)
+            GameManager.Instance.RestartLevel();
+        else
+            SceneManager.LoadScene(SceneManager.GetActiveScene().name);
     }
 
-    public void ShowVictoryPanel()
+    public void StartFinalVictorySequence()
     {
+        if (isFinalSequenceRunning) return;
+        StartCoroutine(FinalVictoryRoutine());
+    }
+
+    private IEnumerator FinalVictoryRoutine()
+    {
+        isFinalSequenceRunning = true;
         GameManager.Instance.isSoftLocked = true;
+
+        if (blackFadeCanvasGroup != null)
+        {
+            blackFadeCanvasGroup.gameObject.SetActive(true);
+            yield return StartCoroutine(FadeCanvasGroup(blackFadeCanvasGroup, 0f, 1f, fadeDuration));
+        }
+
         if (victoryPanel != null) victoryPanel.SetActive(true);
+        if (blackFadeCanvasGroup != null)
+        {
+            yield return StartCoroutine(FadeCanvasGroup(blackFadeCanvasGroup, 1f, 0f, 2f));
+        }
+
+        yield return new WaitForSeconds(victoryDisplayTime);
+
+        if (blackFadeCanvasGroup != null)
+        {
+            yield return StartCoroutine(FadeCanvasGroup(blackFadeCanvasGroup, 0f, 1f, fadeDuration));
+        }
+
+        SceneManager.LoadScene(mainMenuSceneName);
+    }
+
+    private IEnumerator FadeCanvasGroup(CanvasGroup cg, float startAlpha, float endAlpha, float duration)
+    {
+        float elapsed = 0f;
+        cg.alpha = startAlpha;
+        while (elapsed < duration)
+        {
+            elapsed += Time.deltaTime;
+            cg.alpha = Mathf.Lerp(startAlpha, endAlpha, elapsed / duration);
+            yield return null;
+        }
+        cg.alpha = endAlpha;
     }
 
     public void OnMainMenuButtonClicked()
     {
-        SceneManager.LoadScene(mainMenuSceneName);
+        if (SceneTransitionManager.Instance != null)
+            SceneTransitionManager.Instance.LoadSceneWithCurtain(mainMenuSceneName);
+        else
+            SceneManager.LoadScene(mainMenuSceneName);
     }
 }

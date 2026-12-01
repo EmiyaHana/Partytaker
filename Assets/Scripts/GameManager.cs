@@ -38,6 +38,9 @@ public class GameManager : MonoBehaviour
 
     private void Update()
     {
+        if (isSoftLocked || isGameOver) return;
+        if (DialogueManager.Instance != null && DialogueManager.Instance.isDialogueActive) return;
+
         if (Input.GetKeyDown(KeyCode.U)) Undo();
         if (Input.GetKeyDown(KeyCode.R)) Redo();
     }

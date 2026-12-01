@@ -102,4 +102,4 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   gridPosition: {x: 0, y: 0}
   npcName: Earth - Game Manager
-  nextSceneName: Map1
+  nextSceneName: Map2

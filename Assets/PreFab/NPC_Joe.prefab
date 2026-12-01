@@ -102,4 +102,4 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   gridPosition: {x: 0, y: 0}
   npcName: Joe - Game Document
-  nextSceneName: Map1
+  nextSceneName: Map4

@@ -155,7 +155,7 @@ public class DialogueManager : MonoBehaviour
             {
                 optionButtons[0].gameObject.SetActive(true);
                 optionButtons[0].onClick.RemoveAllListeners();
-                optionButtonTexts[0].text = "Finish";
+                optionButtonTexts[0].text = "Glorious Success!!!";
                 optionButtons[0].onClick.AddListener(() => {
                     dialoguePanel.SetActive(false);
                     isDialogueActive = false;
@@ -174,7 +174,7 @@ public class DialogueManager : MonoBehaviour
             {
                 case EndingType.GoodEnding:
                 case EndingType.NeutralEnding:
-                    optionButtonTexts[0].text = "Go to next level.";
+                    optionButtonTexts[0].text = "Recruited!";
                     optionButtons[0].onClick.AddListener(LoadNextLevel);
                     break;
 

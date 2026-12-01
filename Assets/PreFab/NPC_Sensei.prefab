@@ -101,5 +101,5 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   gridPosition: {x: 0, y: 0}
-  npcName: Sensei
+  npcName: Phuri - Sensei
   nextSceneName: Map1

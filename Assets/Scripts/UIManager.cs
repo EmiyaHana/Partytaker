@@ -49,7 +49,7 @@ public class UIManager : MonoBehaviour
     {
         if (stepsText != null && GameManager.Instance != null)
         {
-            stepsText.text = $"Turns: {GameManager.Instance.currentTurns} | Steps: {GameManager.Instance.actionLog.stepsTaken}";
+            stepsText.text = $"{GameManager.Instance.currentTurns}";
         }
 
         if (GameManager.Instance != null && GameManager.Instance.currentTurns <= 0 

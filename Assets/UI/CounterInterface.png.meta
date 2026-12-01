@@ -143,10 +143,10 @@ TextureImporter:
       name: CounterInterface_0
       rect:
         serializedVersion: 2
-        x: 2
-        y: 41
-        width: 26
-        height: 286
+        x: 0
+        y: 0
+        width: 1620
+        height: 1080
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -161,209 +161,11 @@ TextureImporter:
       indices: 
       edges: []
       weights: []
-    - serializedVersion: 2
-      name: CounterInterface_1
-      rect:
-        serializedVersion: 2
-        x: 26
-        y: 26
-        width: 74
-        height: 302
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 401998eac968ecf00800000000000000
-      internalID: 1138995763272585476
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: CounterInterface_2
-      rect:
-        serializedVersion: 2
-        x: 35
-        y: 319
-        width: 54
-        height: 23
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 8fe66d01519d47b10800000000000000
-      internalID: 1978444820822519544
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: CounterInterface_3
-      rect:
-        serializedVersion: 2
-        x: 98
-        y: 29
-        width: 194
-        height: 301
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 1835d8579bf14ef40800000000000000
-      internalID: 5756761105087943553
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: CounterInterface_4
-      rect:
-        serializedVersion: 2
-        x: 1328
-        y: 29
-        width: 194
-        height: 301
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 39d6ee32faf311f70800000000000000
-      internalID: 9156169538875583891
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: CounterInterface_5
-      rect:
-        serializedVersion: 2
-        x: 1520
-        y: 26
-        width: 74
-        height: 302
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: ed3c467736b897100800000000000000
-      internalID: 106269325541032926
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: CounterInterface_6
-      rect:
-        serializedVersion: 2
-        x: 1531
-        y: 319
-        width: 54
-        height: 23
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: b0b87c1ab3c9a0150800000000000000
-      internalID: 5839651646770481931
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: CounterInterface_7
-      rect:
-        serializedVersion: 2
-        x: 1592
-        y: 41
-        width: 26
-        height: 286
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 7a4e28ebbc936b750800000000000000
-      internalID: 6320302674298463399
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: CounterInterface_8
-      rect:
-        serializedVersion: 2
-        x: 26
-        y: 0
-        width: 72
-        height: 34
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 7c6c5420dedd1b940800000000000000
-      internalID: 5310269445661640391
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: CounterInterface_9
-      rect:
-        serializedVersion: 2
-        x: 1522
-        y: 0
-        width: 72
-        height: 34
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 263b057e5d19efc10800000000000000
-      internalID: 2089267625041376098
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
     outline: []
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: c47fb848b9e442443b2902bf1aaaf2f3
     internalID: 0
     vertices: []
     indices: 
@@ -374,15 +176,6 @@ TextureImporter:
       entries: []
     nameFileIdTable:
       CounterInterface_0: 8261052555340780085
-      CounterInterface_1: 1138995763272585476
-      CounterInterface_2: 1978444820822519544
-      CounterInterface_3: 5756761105087943553
-      CounterInterface_4: 9156169538875583891
-      CounterInterface_5: 106269325541032926
-      CounterInterface_6: 5839651646770481931
-      CounterInterface_7: 6320302674298463399
-      CounterInterface_8: 5310269445661640391
-      CounterInterface_9: 2089267625041376098
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

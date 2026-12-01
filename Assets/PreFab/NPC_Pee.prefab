@@ -102,4 +102,4 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   gridPosition: {x: 0, y: 0}
   npcName: Pee - Level Designer
-  nextSceneName: Map3
+  nextSceneName: Map4
